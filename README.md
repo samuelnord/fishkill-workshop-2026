@@ -15,6 +15,7 @@ Nothing here needs installing. Every file is a single page that opens in any bro
 
 | File | What it is | Who it is for |
 |---|---|---|
+| `index.html` | The start page. Opens each of the others in its own tab | Everybody. This is the link to share |
 | `how-can-we-help-you-workshop-proposal.html` | The one-page proposal. The coffee question, the five HOW questions, the four boxes, and what we are asking for | Send this to the IT team lead to get the session approved |
 | `workshop-board.html` | The live board. Editable boxes you type into during the session, with comments that sort themselves onto a wall | Open this on the projector while the session runs |
 | `how-can-we-help-you-facilitator-pack.md` | The facilitator's pre-read. The reframed questions, 34 likely answers already sorted, the 90-minute run sheet, and the commitment tables | Read this before you run the session. Do not hand it out |
@@ -23,9 +24,11 @@ Nothing here needs installing. Every file is a single page that opens in any bro
 
 ## Quick start
 
-**To show the proposal:** open `how-can-we-help-you-workshop-proposal.html`. Press Ctrl+P (Cmd+P on a Mac) and choose "Save as PDF" if you want to send it by mail.
+Open the start page. Everything else opens from there, each in its own tab, so you can leave the proposal open beside the board and switch between them.
 
-**To run a session:** open `workshop-board.html` on the machine connected to the projector, click **Present**, pick the department from the dropdown, and start typing.
+**To show the proposal:** click **The proposal**. Press Ctrl+P (Cmd+P on a Mac) and choose "Save as PDF" if you want to send it by mail.
+
+**To run a session:** click **The live board**, then **Present**, pick the department from the dropdown, and start typing.
 
 ---
 
@@ -74,29 +77,44 @@ Tick **show every department** to see everything collected so far, across all th
 
 | Button | What it does |
 |---|---|
+| **JW.ORG** at the far left | Back to the start page |
 | **Department** dropdown | Switches between departments. Each one keeps its own answers, nothing bleeds across |
 | **+** | Adds a department |
 | **Rename** / **Delete** | Renames or removes the department you are on. Delete asks first if there is anything written under it |
+| **Proposal** | Opens the one-pager in another tab, for when somebody asks what this session is for |
 | **Present** | Makes everything about a third larger, for the projector. Click again for normal |
 | **PDF** | Opens the print dialogue. Choose "Save as PDF". Editing controls are hidden automatically |
 | **Export** | Downloads a backup file of everything, all departments |
 | **Import** | Merges in a file somebody else exported |
+| **Restore** | Shows the automatic snapshots and lets you go back to one |
 | **Copy MD** | Copies the whole board as Markdown, ready to paste into a mail or a document |
 | **Moon or sun** | Light or dark. It remembers your choice |
 
+Under those buttons sit two small lines of status. The top one says **Saved** the moment your typing has been stored. The bottom one tracks the backup file: **never exported**, **changes not exported** in amber, or **exported 4 min ago** in green.
+
 ---
 
-## Important: where your work is saved
+## Where your work is saved, and why it cannot vanish
 
-Everything you type is saved in **the browser on that machine**. It is not saved to GitHub, and it is not sent anywhere. Nothing a participant says is ever published.
+Everything you type is saved in **the browser on that machine**. It is never sent anywhere, never committed to GitHub, and nothing a participant says is ever published. That is the right arrangement for a room full of candid answers, and there are four protections around it.
 
-That is good for privacy and it has one consequence you have to respect:
+**It saves as you type.** Not on a button, not on closing the tab. Every keystroke and every comment lands within about a third of a second.
+
+**Two tabs cannot overwrite each other.** Open the board twice, or on two windows side by side, and they keep each other in step. Every save merges rather than replaces, so a comment added in one tab can never wipe out a comment added in the other. Deleting is remembered as a deletion, so a removed comment does not come creeping back.
+
+**It takes snapshots.** About once a minute the board photographs itself, and it keeps the last twelve. Click **Restore** to see them with times and counts. **Merge in** puts back anything missing without touching what is on the board now, so it cannot lose work. **Replace** goes back to that moment exactly and asks first.
+
+**It tells you when you have not exported.** The status line turns amber the moment there are changes newer than your last export, and the browser asks for confirmation if you try to close the tab in that state.
+
+With all that said, one habit still matters:
 
 > **Click Export at the end of every session and keep the file.**
 
-If somebody clears the browser data, or you switch to a different laptop, or you use a private window, the notes are gone. The exported file is the only copy. Put it somewhere sensible, the same way you would keep a photograph of a whiteboard.
+The snapshots live in the same browser as the notes. If somebody wipes the browser data, or the laptop is replaced, or you were in a private window, everything goes together. The exported file is the only copy that leaves the machine. Keep it the way you would keep a photograph of a whiteboard.
 
-To bring an export back, or to load it on another machine, click **Import** and choose the file.
+To bring one back, or to load it on another machine, click **Import** and choose the file. Importing only ever adds.
+
+**Two things that catch people out.** A private or incognito window cannot save at all, and the board says so in a red bar across the top if that happens. And notes are tied to the exact address you opened, so a copy sitting on your own hard drive keeps a completely separate set from the published page. Pick one and stay with it.
 
 ---
 
@@ -140,18 +158,22 @@ To change the departments that appear the first time somebody opens the page, ed
 
 1. Sign in at github.com, click **+** at the top right, then **New repository**.
 2. Name it something like `office-workshop`, leave it **Public**, click **Create repository**.
-3. On the empty repository page click **uploading an existing file**, drag all four files in, then **Commit changes**.
+3. On the empty repository page click **uploading an existing file**, drag all five files in, then **Commit changes**.
 4. Go to the **Settings** tab, click **Pages** in the left sidebar. Under Source choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
 5. Wait about a minute and refresh. GitHub shows the address.
 
-Your links will look like this:
+Because `index.html` is in the repository, the plain address is the start page and everything opens from there:
+
+```
+https://YOUR-USERNAME.github.io/office-workshop/
+```
+
+That is the only link anybody needs. If you want to go straight to one page:
 
 ```
 https://YOUR-USERNAME.github.io/office-workshop/workshop-board.html
 https://YOUR-USERNAME.github.io/office-workshop/how-can-we-help-you-workshop-proposal.html
 ```
-
-The board link is the one you open on the projector.
 
 ### Updating a file later
 
