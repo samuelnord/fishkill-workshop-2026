@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do you like coffee? Workshop proposal</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff;
+    --text:#14181d; --muted:#767d86;
+    --accent:#2f5d8a;
+    --warm:#d9954a;
+    --border:#c2c9d2; --rule:#d3d8de;
+    --tint:#eef2f7; --warmtint:#fbf3e8;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1215; --panel:#171b20;
+    --text:#e8eaed; --muted:#8b939c;
+    --accent:#6fa3d6;
+    --warm:#e0a563;
+    --border:#39414a; --rule:#282e35;
+    --tint:#1c2229; --warmtint:#231d15;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:1060px;margin:0 auto;padding:22px 26px 40px}
+
+  /* ---------- top bar ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .wm{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--accent)}
+  .brand .wm sup{font-size:8px;vertical-align:super;font-weight:500}
+  .brand .tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--border);padding-left:10px;line-height:1.35;max-width:200px}
+  .topright{display:flex;align-items:center;gap:12px}
+  .stamp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .stamp b{color:var(--accent);font-weight:600}
+  #themeBtn{width:30px;height:30px;line-height:1;flex:0 0 auto;background:var(--panel);color:var(--muted);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:13px}
+  #themeBtn:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1fr 235px;gap:26px;align-items:center;padding:24px 0 16px}
+  h1{font-size:50px;line-height:1.02;letter-spacing:-.025em;margin:0 0 12px;font-weight:680}
+  h1 .b{color:var(--warm)}
+  .sub{font-size:18.5px;line-height:1.4;color:var(--muted);margin:0;max-width:36ch}
+  .sub b{color:var(--text);font-weight:600}
+  .cupart{width:100%;height:auto;display:block}
+
+  /* ---------- motto ---------- */
+  .motto{
+    background:var(--warmtint);border:1px solid var(--warm);border-radius:6px;
+    padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;
+  }
+  .motto .m1{font-size:24px;font-weight:660;line-height:1.15;letter-spacing:-.015em;margin:0}
+  .motto .m2{font-size:14px;color:var(--muted);margin:7px 0 0;max-width:62ch}
+  .motto .m2 b{color:var(--text);font-weight:600}
+  .motto .ref{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);
+    text-align:right;white-space:nowrap;border-left:1px solid var(--warm);padding-left:20px;
+  }
+
+  /* ---------- generic ---------- */
+  h2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 12px}
+  hr.rule{border:0;border-top:1px solid var(--rule);margin:20px 0}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:15px 16px}
+
+  /* ---------- chain ---------- */
+  .chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:10px}
+  .step{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center}
+  .step .num{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.14em;color:var(--accent);margin-bottom:5px}
+  .step p{margin:0;font-size:13px;line-height:1.35}
+  .step.last{border-color:var(--warm);background:var(--warmtint)}
+  .step.last .num{color:var(--warm)}
+  .arrow{color:var(--border);font-size:16px;text-align:center}
+
+  /* ---------- connected ---------- */
+  .conn{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:center}
+  .mesh{width:100%;height:auto;display:block}
+  .conn h3{font-size:26px;line-height:1.12;letter-spacing:-.015em;margin:0 0 10px;font-weight:660}
+  .conn p{margin:0 0 9px;font-size:14.5px;line-height:1.48}
+  .conn p:last-child{margin-bottom:0}
+  .conn p b{font-weight:600}
+  .conn .hl{color:var(--warm);font-weight:650}
+
+  /* ---------- questions ---------- */
+  .q{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:14px 15px;display:flex;gap:12px;align-items:flex-start}
+  .q svg{flex:0 0 auto;margin-top:2px}
+  .q .how{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+  .q .qt{font-size:15px;font-weight:600;line-height:1.35;margin:0 0 5px}
+  .q .qw{font-size:12.5px;color:var(--muted);margin:0;line-height:1.4}
+  .q.warm{border-color:var(--warm);background:var(--warmtint)}
+  .q.warm .how{color:var(--warm)}
+
+  .backq{
+    margin-top:14px;border:1.5px solid var(--warm);border-radius:6px;background:var(--warmtint);
+    padding:15px 18px;display:flex;gap:14px;align-items:center;
+  }
+  .backq .bt{font-size:17px;font-weight:660;margin:0 0 4px;line-height:1.25}
+  .backq .bw{font-size:13.5px;color:var(--muted);margin:0;line-height:1.42}
+  .backq .bw b{color:var(--text);font-weight:600}
+
+  /* ---------- maths ---------- */
+  .maths{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:15px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+  .bignum{text-align:center;padding-right:20px;border-right:1px solid var(--rule)}
+  .bignum .n{display:block;font-size:42px;line-height:1;font-weight:680;color:var(--warm);letter-spacing:-.02em}
+  .bignum .u{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .cuprow{line-height:0;margin-bottom:8px}
+  .cuprow svg{margin-right:3px}
+  .maths p{margin:0;font-size:13.5px;color:var(--muted)}
+  .maths p b{color:var(--text);font-weight:600}
+
+  /* ---------- 2x2 ---------- */
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cell{border:1px solid var(--border);border-radius:6px;padding:13px 15px;background:var(--panel)}
+  .cell .h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+  .cell .h .t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+  .cell .h .c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.1em;color:var(--muted)}
+  .cell p{margin:0;font-size:13.5px;line-height:1.4}
+  .cell .s{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+  .cell.hero2{border-color:var(--accent);border-width:1.5px}
+  .axis{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+
+  /* ---------- thoughts ---------- */
+  .th{border-left:2px solid var(--warm);padding:2px 0 2px 13px}
+  .th .k{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--warm);margin-bottom:4px}
+  .th p{margin:0;font-size:13.5px;line-height:1.42}
+  .th p b{font-weight:600}
+
+  /* ---------- ask ---------- */
+  .ask{background:var(--tint);border:1.5px solid var(--accent);border-radius:6px;padding:15px 18px}
+  .ask ul,.plain ul{margin:0;padding:0;list-style:none}
+  .ask ul{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px}
+  .ask li,.plain li{position:relative;padding-left:15px;font-size:13.5px;margin-bottom:5px}
+  .ask li{font-size:14px;margin-bottom:0}
+  .plain li:last-child{margin-bottom:0}
+  .ask li:before,.plain li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--accent)}
+  .ask li b{font-weight:650}
+
+  /* ---------- scripture ---------- */
+  .verse{border-left:2px solid var(--accent);padding:2px 0 2px 14px}
+  .verse q{font-style:italic;font-size:15.5px;line-height:1.42;quotes:"\201C" "\201D"}
+  .verse cite{display:block;margin-top:7px;font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+  .foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .foot b{color:var(--accent);font-weight:600}
+
+  @media (max-width:860px){
+    .hero,.conn{grid-template-columns:1fr;gap:16px}
+    .cupart,.mesh{max-width:190px;margin:0 auto}
+    h1{font-size:38px}
+    .sub{font-size:17px}
+    .motto{grid-template-columns:1fr;gap:12px}
+    .motto .ref{text-align:left;border-left:0;padding-left:0;border-top:1px solid var(--warm);padding-top:10px}
+    .g2,.quad{grid-template-columns:1fr}
+    .chain{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg);font-size:13px}
+    .maths{grid-template-columns:1fr}
+    .bignum{border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}
+    .ask ul{grid-template-columns:1fr}
+    .backq{flex-direction:column;align-items:flex-start}
+    .page{padding:18px 16px 30px}
+  }
+
+  @media print{
+    body{background:#fff;font-size:9.4px;line-height:1.3}
+    .page{max-width:none;padding:0}
+    #themeBtn{display:none}
+    h1{font-size:32px;margin-bottom:7px}
+    .sub{font-size:12.5px}
+    .hero{padding:12px 0 10px;grid-template-columns:1fr 150px;gap:16px}
+    .motto{padding:9px 12px}
+    .motto .m1{font-size:17px}
+    .motto .m2{font-size:10px}
+    .conn h3{font-size:18px}
+    .conn p{font-size:10.2px;margin-bottom:6px}
+    .panel,.step,.q,.cell,.maths,.ask,.backq{padding:8px 9px;break-inside:avoid}
+    .grid,.chain,.quad{gap:7px}
+    hr.rule{margin:10px 0}
+    h2{margin-bottom:6px}
+    .q .qt{font-size:11px}
+    .q .qw{font-size:9.6px}
+    .backq .bt{font-size:12.5px}
+    .backq .bw{font-size:10px}
+    .bignum .n{font-size:28px}
+    .verse q{font-size:11px}
+    .cell p,.step p,.th p,.maths p{font-size:9.8px}
+    .ask li,.plain li{font-size:10.2px}
+    @page{margin:9mm}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= TOP ================= -->
+  <div class="top">
+    <div class="brand">
+      <span class="wm">JW.ORG<sup>&reg;</sup></span>
+      <span class="tag">Office (Licensing &middot; FinOps)<br>Workshop proposal</span>
+    </div>
+    <div class="topright">
+      <span class="stamp">90 minutes &middot; once<br>Decision needed: <b>approval to invite</b></span>
+      <button id="themeBtn" aria-label="Switch theme">&#9790;</button>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div>
+      <h1>Do you like<br><span class="b">coffee?</span></h1>
+      <p class="sub">Then let us help you get to it. We would like <b>90 minutes</b> with one person from each department, to find out where our forms, approvals and licence queues are eating their week. Then we hand those hours back.</p>
+    </div>
+    <div>
+      <svg class="cupart" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cup of coffee">
+        <g fill="none" stroke="var(--warm)" stroke-width="4" stroke-linecap="round">
+          <path d="M74 18c-9 10 9 20 0 30"/>
+          <path d="M104 10c-10 12 10 24 0 36"/>
+          <path d="M134 18c-9 10 9 20 0 30"/>
+        </g>
+        <g fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M42 76h124v42a62 62 0 0 1-62 62h0a62 62 0 0 1-62-62V76z"/>
+          <path d="M166 88h14a24 24 0 0 1 0 48h-16"/>
+          <line x1="26" y1="192" x2="184" y2="192"/>
+        </g>
+        <path d="M42 76h124v14H42z" fill="var(--accent)" opacity=".13"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ================= MOTTO ================= -->
+  <div class="motto">
+    <div>
+      <p class="m1">You can find enjoyment in your work when you . . .</p>
+      <p class="m2">. . . eat and drink and find enjoyment for all your hard work. It is the gift of God. <b>Which is our motto for this session, and the reason we are asking at all.</b> Nobody finds much enjoyment in a week spent waiting on somebody else's form.</p>
+    </div>
+    <div class="ref">Ecclesiastes<br>3:13</div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ================= CONNECTED ================= -->
+  <div class="conn">
+    <div>
+      <svg class="mesh" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departments connected to one another, with the Office team as one node among them">
+        <g stroke="var(--border)" stroke-width="1.6">
+          <line x1="120" y1="30" x2="205" y2="80"/>
+          <line x1="205" y1="80" x2="190" y2="172"/>
+          <line x1="190" y1="172" x2="120" y2="200"/>
+          <line x1="120" y1="200" x2="50" y2="172"/>
+          <line x1="50" y1="172" x2="35" y2="80"/>
+          <line x1="35" y1="80" x2="120" y2="30"/>
+          <line x1="120" y1="30" x2="120" y2="200"/>
+          <line x1="35" y1="80" x2="190" y2="172"/>
+          <line x1="205" y1="80" x2="50" y2="172"/>
+          <line x1="35" y1="80" x2="205" y2="80"/>
+          <line x1="50" y1="172" x2="190" y2="172"/>
+          <line x1="120" y1="30" x2="50" y2="172"/>
+        </g>
+        <g fill="var(--panel)" stroke="var(--accent)" stroke-width="3.5">
+          <circle cx="120" cy="30" r="13"/>
+          <circle cx="205" cy="80" r="13"/>
+          <circle cx="190" cy="172" r="13"/>
+          <circle cx="50" cy="172" r="13"/>
+          <circle cx="35" cy="80" r="13"/>
+        </g>
+        <circle cx="120" cy="200" r="16" fill="var(--warmtint)" stroke="var(--warm)" stroke-width="4"/>
+        <text x="120" y="205" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="var(--warm)">US</text>
+      </svg>
+    </div>
+    <div>
+      <h3>Nobody enjoys their work alone</h3>
+      <p>In a technical organisation the outcome is decided at the joins, not inside the boxes. A department that gets very good at its own work while ignoring the ones either side of it does not remove effort, it <b>moves effort onto somebody else</b>, and it usually surfaces as somebody's evening. The more the departments are actually connected, the better every one of them does.</p>
+      <p>So the question runs both ways. We want to know how we can help you. We would also like to hear <span class="hl">how you can help us</span>, because the Office team (Licensing and FinOps) goes home at the end of the day too, and we would like to go home happy as well. In the picture we are one node in the network, not the middle of it.</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ================= CHAIN ================= -->
+  <div class="chain">
+    <div class="step"><span class="num">01</span><p>Our processes quietly take hours out of your week</p></div>
+    <div class="arrow">&#9654;</div>
+    <div class="step"><span class="num">02</span><p>You tell us exactly where, in 90 minutes</p></div>
+    <div class="arrow">&#9654;</div>
+    <div class="step"><span class="num">03</span><p>We fix, automate or stop doing them</p></div>
+    <div class="arrow">&#9654;</div>
+    <div class="step last"><span class="num">04</span><p>You get the hours back, for coffee and for better things</p></div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ================= QUESTIONS ================= -->
+  <h2>Five questions, and every one of them starts with how</h2>
+  <div class="grid g2">
+
+    <div class="q">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12h5l2-5 3 10 2-5h6"/>
+      </svg>
+      <div>
+        <span class="how">How &middot; 01</span>
+        <p class="qt">How does something you need actually reach us, and where does it stop on the way?</p>
+        <p class="qw">Walk us through the last one, start to finish. We want the route, including the parts where you gave up and asked a person instead.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>
+      </svg>
+      <div>
+        <span class="how">How &middot; 02</span>
+        <p class="qt">How did you get the last tool or licence you needed, and how would you rather have got it?</p>
+        <p class="qw">And how many things are on your list that you have never asked for, because getting them looked like more work than going without.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+      </svg>
+      <div>
+        <span class="how">How &middot; 03</span>
+        <p class="qt">How would our requests have to arrive for you to answer them the same day?</p>
+        <p class="qw">Design it for us. What has to be in the message, who does it have to come from, and how should it reach you.</p>
+      </div>
+    </div>
+
+    <div class="q">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="7.5" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><path d="M2.5 19c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6M12.5 19c0-2.8 2.2-4.6 4.5-4.6s4.5 1.8 4.5 4.6"/>
+      </svg>
+      <div>
+        <span class="how">How &middot; 04</span>
+        <p class="qt">How does your work reach the department next to you, and how would you know if you had made their week harder?</p>
+        <p class="qw">This is the silo question. Most of the cost we are looking for is sitting in the handover between two teams who each did their own part correctly.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="backq">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--warm)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto">
+      <path d="M7 8H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l4 3.5v-13L7 8z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.4 6.5a8 8 0 0 1 0 11"/>
+    </svg>
+    <div>
+      <p class="bt">How &middot; 05 &nbsp; And the one we are asking about ourselves: how can you help us?</p>
+      <p class="bw">If a department only optimises itself, the effort lands next door. So we will ask the room the same question in reverse: what do we keep chasing you for that you could hand us once and be done with. <b>The Office team goes home at the end of the day too, and we would like to enjoy our work as well.</b></p>
+    </div>
+  </div>
+
+  <!-- ================= MATHS ================= -->
+  <div class="maths" style="margin-top:14px">
+    <div class="bignum">
+      <span class="n">100</span>
+      <span class="u">hours a year<br>per person</span>
+    </div>
+    <div>
+      <div class="cuprow" aria-hidden="true">
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+        <svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h9v5.5a4.5 4.5 0 0 1-9 0V7z"/><path d="M12 8h1.4a2 2 0 0 1 0 4H12"/><path d="M2 18h11"/></svg>
+      </div>
+      <p>Two hours a week is roughly <b>100 hours a year, for one person</b>. Multiply by everyone waiting on a licence, chasing an approval or filling in a field nobody reads. That is what this session is trying to find, and it is money too, because these are donated funds and an unused seat is a gift not doing its work.</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ================= 2x2 ================= -->
+  <h2>Every answer goes into one of four boxes, in the room, by the person who raised it</h2>
+  <div class="axis">Top row: somebody is blocked or money is leaving today &nbsp;&middot;&nbsp; Bottom row: nobody is blocked, but it keeps happening</div>
+  <div class="quad">
+    <div class="cell">
+      <div class="h"><span class="t">Fix now</span><span class="c">max 5 cards</span></div>
+      <p>Blocking somebody or costing money today.</p>
+      <span class="s">The cap is announced before we start, so it lands as a rule and not as a verdict on anyone's card.</span>
+    </div>
+    <div class="cell hero2">
+      <div class="h"><span class="t">Build</span><span class="c">the fullest box</span></div>
+      <p>The structural fix, so the first box stops refilling.</p>
+      <span class="s">This is where the 90 minutes earns itself. Two items from here get costed for the quarter.</span>
+    </div>
+    <div class="cell">
+      <div class="h"><span class="t">Automate</span><span class="c">stop chasing</span></div>
+      <p>Interrupt work that needs nobody's judgment.</p>
+      <span class="s">Most of our chasing lives here. A reminder can do it. A person should not have to.</span>
+    </div>
+    <div class="cell">
+      <div class="h"><span class="t">Drop</span><span class="c">needs your signature</span></div>
+      <p>Reports, forms and approval steps nobody uses.</p>
+      <span class="s">Cheap to stop, and stopping is the whole value. Some of these need you to approve the killing.</span>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ================= THOUGHTS + ASK ================= -->
+  <div class="grid g2" style="gap:22px">
+    <div>
+      <h2>The spirit we want to run it in</h2>
+      <div class="grid" style="gap:11px">
+        <div class="th">
+          <span class="k">Cultivate a positive attitude</span>
+          <p>We come asking, not auditing. <b>Nobody is in trouble for a workaround they invented</b> to get their assignment done.</p>
+        </div>
+        <div class="th">
+          <span class="k">Think about how your work helps others</span>
+          <p>Every department exists so that another one can do its work. <b>That is the reason to ask, and the reason to ask in both directions.</b></p>
+        </div>
+        <div class="th">
+          <span class="k">Do your best, then focus on family and worship</span>
+          <p>The hours we hand back are not meant to be refilled with more work. <b>They are meant to go somewhere better.</b></p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2>What we are asking you for</h2>
+      <div class="ask">
+        <ul>
+          <li><b>90 minutes</b>, once, not a programme</li>
+          <li><b>One person</b> from each department</li>
+          <li><b>One room</b> with a blank wall</li>
+          <li><b>Your word</b> that we may invite them</li>
+        </ul>
+      </div>
+      <h2 style="margin-top:16px">What you get back, within 24 hours</h2>
+      <div class="panel plain">
+        <ul>
+          <li>Three things fixed inside 30 days, each with a name against it</li>
+          <li>Two structural fixes costed for next quarter, for you to fund or decline</li>
+          <li>A short list of steps we would like to stop, for your sign-off</li>
+          <li>A map of the handovers between departments where the time is actually going</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <!-- ================= SCRIPTURE ================= -->
+  <blockquote class="verse">
+    <q>as you look out not only for your own interests, but also for the interests of others.</q>
+    <cite>Philippians 2:4</cite>
+  </blockquote>
+
+  <div class="foot">
+    <span>Proposed by <b>the Office team &middot; Licensing &middot; FinOps</b></span>
+    <span>Scriptures: New World Translation</span>
+    <span>Decision needed: <b>approval to invite</b></span>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.innerHTML=(t==='dark')?'☼':'☾';
+  }
+  var saved=null;
+  try{ saved=localStorage.getItem('theme'); }catch(e){}
+  if(!saved){ saved=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; }
+  apply(saved);
+  btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    apply(next);
+    try{ localStorage.setItem('theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
