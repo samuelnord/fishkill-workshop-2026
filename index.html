@@ -5,31 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How can we help you? Workshop materials</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
   :root{
-    --bg:#f6f7f9; --panel:#ffffff;
-    --text:#14181d; --muted:#767d86;
-    --accent:#2f5d8a; --warm:#d9954a;
-    --border:#c2c9d2; --rule:#d3d8de;
-    --tint:#eef2f7; --warmtint:#fbf3e8;
+    --bg:oklch(97% 0.004 250); --panel:oklch(99% 0.002 250);
+    --text:oklch(22% 0.01 250); --muted:oklch(48% 0.014 250);
+    --accent:oklch(72% 0.16 235); --warm:oklch(74% 0.19 48);
+    --border:oklch(88% 0.008 250);
+    --rule:color-mix(in oklch, var(--border) 55%, var(--bg));
+    --tint:color-mix(in oklch, var(--accent) 8%, var(--panel));
+    --warmtint:color-mix(in oklch, var(--warm) 10%, var(--panel));
+    --font-display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
   }
   :root[data-theme="dark"]{
-    --bg:#0f1215; --panel:#171b20;
-    --text:#e8eaed; --muted:#8b939c;
-    --accent:#6fa3d6; --warm:#e0a563;
-    --border:#39414a; --rule:#282e35;
-    --tint:#1c2229; --warmtint:#231d15;
+    --bg:oklch(23% 0.012 250); --panel:oklch(27% 0.014 250);
+    --text:oklch(93% 0.004 250); --muted:oklch(70% 0.012 250);
+    --accent:oklch(76% 0.19 235); --warm:oklch(78% 0.21 48);
+    --border:oklch(36% 0.012 250);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:var(--font-display);
     font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
   .wrap{max-width:940px;margin:0 auto;padding:22px 26px 60px}
 
   .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-  .wm{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:17px;color:var(--accent)}
+  .wm{font-family:var(--font-mono);font-weight:700;font-size:17px;color:var(--accent)}
   .wm sup{font-size:8px;vertical-align:super;font-weight:500}
-  .tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--border);padding-left:10px;margin-left:10px}
+  .tag{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--border);padding-left:10px;margin-left:10px}
   #themeBtn{width:30px;height:30px;background:var(--panel);color:var(--muted);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:13px;line-height:1}
   #themeBtn:hover{color:var(--accent);border-color:var(--accent)}
 
@@ -40,7 +44,7 @@
 
   .motto{background:var(--warmtint);border:1px solid var(--warm);border-radius:6px;padding:13px 17px;margin-bottom:26px}
   .motto p{margin:0;font-size:16px;font-weight:600}
-  .motto span{display:block;margin-top:5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm)}
+  .motto span{display:block;margin-top:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm)}
 
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
   a.card{
@@ -50,15 +54,15 @@
   }
   a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
   a.card.big{border-width:1.5px;border-color:var(--accent);background:var(--tint)}
-  a.card .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+  a.card .k{font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
   a.card h2{font-size:22px;margin:0 0 7px;font-weight:660;letter-spacing:-.01em;line-height:1.15}
   a.card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.42}
-  a.card .go{display:inline-block;margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  a.card .go{display:inline-block;margin-top:12px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
   a.card svg{margin-bottom:10px;display:block}
 
   .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .note{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:16px 18px}
-  .note h3{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 9px;font-weight:600}
+  .note h3{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 9px;font-weight:600}
   .note ul{margin:0;padding:0;list-style:none}
   .note li{position:relative;padding-left:15px;margin-bottom:6px;font-size:13.5px;line-height:1.42}
   .note li:last-child{margin-bottom:0}
@@ -69,7 +73,7 @@
   .note b{font-weight:650}
 
   .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+    font-family:var(--font-mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
   .foot a{color:var(--accent);text-decoration:none}
   .foot a:hover{text-decoration:underline}
 
